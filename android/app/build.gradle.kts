@@ -36,6 +36,14 @@ android {
     }
 
     signingConfigs {
+        // Same debug key on every machine and CI run, so a new APK installs
+        // over the previous one without losing data.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (keyProps.getProperty("storeFile") != null) {
             create("release") {
                 storeFile = file(keyProps.getProperty("storeFile"))

@@ -12,3 +12,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Shared debug key (password "android") so sideloaded updates install over
+# each other. Not a secret; the real release key comes from GitHub secrets.
+!app/debug.keystore

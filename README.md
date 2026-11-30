@@ -18,15 +18,18 @@ Phase 0: project setup, CI, and the ADCB bank-SMS parser with tests.
 
 ## Getting the app on your phone
 
-Every push to `main` runs the **Build** workflow on GitHub:
+Every push to `main` builds the app and publishes it as a GitHub Release.
 
-1. Open the repo on GitHub, then **Actions**, then the latest **Build** run.
-2. Download the `yomi-apk` artifact, unzip it, and open the `.apk` on your phone.
-3. Allow "Install unknown apps" for your browser or file manager when asked.
+1. On your phone, open **https://github.com/Sabryeno/yomi/releases/latest** (sign in to GitHub if asked, because the repo is private).
+2. Tap **yomi.apk** to download it, then open it.
+3. Allow "Install unknown apps" for your browser when asked.
+4. For updates, repeat the same steps. The new version installs over the old one and keeps your data.
 
 On Android 13 and newer, sideloaded apps start with "restricted settings". To let Yomi read SMS and bank notifications:
 **Settings → Apps → Yomi → ⋮ (top right) → Allow restricted settings**, then grant the permissions inside Yomi.
 On Samsung, also turn off **Auto Blocker** while installing (Settings → Security and privacy → Auto Blocker), and set Yomi to **Unrestricted** battery use so prayer alerts arrive on time.
+
+Sideloaded builds are signed with a shared debug key (`android/app/debug.keystore`, not a secret) so updates install over each other.
 
 ## Signing a release build
 
@@ -46,7 +49,7 @@ Then add four secrets in GitHub (**Settings → Secrets and variables → Action
 | `ANDROID_KEY_ALIAS` | `yomi` |
 | `ANDROID_KEY_PASSWORD` | key password |
 
-With the secrets present, CI also builds a signed release APK and AAB. Without them it builds a debug APK only.
+With the secrets present, the APK is signed with your release key instead of the shared debug key. Switching keys means uninstalling the old app once, so do this before you rely on data in the app (or keep using the debug key until Play is needed).
 
 ## Uploading to the Play Console (internal testing)
 
