@@ -7,7 +7,9 @@ A personal daily-life app: prayers and azkar, goals, work, family, and money in 
 
 ## Status
 
-Phase 0: project setup, CI, and the ADCB bank-SMS parser with tests.
+Phase 1 (MVP): five tabs (Today, Plan, Deen, Family, Money), encrypted database, English/Arabic with RTL,
+PIN + fingerprint lock, prayer times and azkar, goals and tasks, budget with bank-SMS import, voice notes,
+and notifications. Test checklist: [docs/PHASE1_TESTING.md](docs/PHASE1_TESTING.md).
 
 ## Setup
 
