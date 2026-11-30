@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/profile/profile.dart';
 import '../../../core/theme/yomi_theme.dart';
 import 'parsed_transaction.dart';
 import 'sms_parser.dart';
@@ -7,7 +8,10 @@ import 'sms_parser.dart';
 /// Paste any bank SMS and see exactly how Yomi reads it.
 /// Nothing typed here is stored or sent anywhere.
 class ParserLabScreen extends StatefulWidget {
-  const ParserLabScreen({super.key});
+  const ParserLabScreen({super.key, this.profile});
+
+  /// The user's own people, used for the "who was it sent to?" question.
+  final Profile? profile;
 
   @override
   State<ParserLabScreen> createState() => _ParserLabScreenState();
@@ -84,7 +88,7 @@ class _ParserLabScreenState extends State<ParserLabScreen> {
             child: const Text('Read message'),
           ),
           const SizedBox(height: 16),
-          if (_result != null) _ResultCard(result: _result!),
+          if (_result != null) _ResultCard(result: _result!, people: widget.profile?.people ?? const []),
         ],
       ),
     );
@@ -92,8 +96,9 @@ class _ParserLabScreenState extends State<ParserLabScreen> {
 }
 
 class _ResultCard extends StatelessWidget {
-  const _ResultCard({required this.result});
+  const _ResultCard({required this.result, required this.people});
   final SmsParseResult result;
+  final List<Person> people;
 
   @override
   Widget build(BuildContext context) {
@@ -121,8 +126,9 @@ class _ResultCard extends StatelessWidget {
           ('Time', t.occurredAt?.toString() ?? 'not found'),
           if (t.availableBalance != null) ('Balance', t.availableBalance.toString()),
           if (t.pending) ('Status', 'Pending, credited in 2-3 days'),
-          if (t.needsRecipient) ('Ask', 'Who was it sent to? (Mom / friend)'),
-          if (t.type == TxnType.transferOut) ('Category', 'Money sent home (suggested)'),
+          if (t.needsRecipient)
+            ('Ask', 'Who was it sent to? ${[...people.map((p) => p.name), 'someone else'].join(' / ')}'),
+          if (t.type == TxnType.transferOut) ('Category', 'Transfer (you pick the person)'),
         ]);
     }
     return Card(

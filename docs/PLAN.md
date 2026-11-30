@@ -23,8 +23,8 @@ Design: [docs/design/yomi-design.html](design/yomi-design.html) (palette C, oliv
 | Azkar | Hisn al-Muslim, verbatim, with source reference and repeat count per zikr |
 | SMS | `personal` flavour (APK, RECEIVE_SMS + READ_SMS) and `play` flavour (notification listener only). Play does not allow SMS permissions for non-default SMS apps, even on internal testing |
 | Bank | ADCB (`ADCBAlert`), SMS and app notifications, deduplicated |
-| Family | Mom in Egypt (Cairo), brother in UAE, wife at home. Kids supported, empty for now |
-| Family Circle | Wife, Mom, Brother get a web app (iOS + Android). Daily Salah summary only ("5/5 today"), both ways. Stickers and comments, requests, wishlists, shared plans. Firebase (Analytics off), phone-number sign-in |
+| People | No names built into the app. On first launch each user enters their own name and adds their people (name, relation, optional city). Kids supported |
+| Family Circle | People the user invites get a web app (iOS + Android). Daily Salah summary only ("5/5 today"), both ways. Stickers and comments, requests, wishlists, shared plans. Firebase (Analytics off), phone-number sign-in |
 | Budget | Month starts on the 1st, week starts Monday, currency AED (EGP etc. per record) |
 
 ## Navigation
@@ -48,7 +48,7 @@ Never sent: the database, transactions, health notes, documents, photos. No anal
 
 | Phase | Contents |
 |---|---|
-| 0 | Repo, CI builds, design, ADCB parser + tests |
+| 0 | Repo, CI builds, design, ADCB parser + tests, first-run setup (own name and people) |
 | 1 | App shell, EN/AR + RTL, app lock, Today, Deen (prayers, azkar, logs), Goals, Finance (manual, SMS + notification sync, inbox, budgets, alerts), voice for tasks and expenses, mic widget + quick-settings tile, speech-to-text bake-off |
 | 2 | Calendar (built-in + Google), Work, Family, Parents, notifications centre, voice for all item types, morning briefing, month-end forecast, money sent home |
 | 2.5 | Family Circle + Yomi Family web app |

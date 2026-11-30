@@ -62,7 +62,7 @@ class ParsedTransaction {
   /// For refunds that will be credited later.
   final bool pending;
 
-  /// For money-transfer services: ask who it was sent to (Mom, a friend...).
+  /// For money-transfer services: ask which of the user's people it was sent to.
   final bool needsRecipient;
 
   Money get signedAmount => type.isOutflow ? -amount : amount;
