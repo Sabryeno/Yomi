@@ -8,6 +8,7 @@ import 'core/profile/profile.dart';
 import 'core/theme/yomi_theme.dart';
 import 'features/money/money_repo.dart';
 import 'features/money/sms/sms_bridge.dart';
+import 'core/notify/notifications.dart';
 import 'features/lock/app_lock.dart';
 import 'features/onboarding/onboarding_screen.dart';
 
@@ -43,6 +44,7 @@ class _YomiAppState extends State<YomiApp> with WidgetsBindingObserver {
         _lang = p?.lang ?? 'en';
         _loading = false;
       });
+      if (p != null) _scheduleNotifications(p.lang);
     });
     _pullBankSms();
   }
@@ -69,8 +71,20 @@ class _YomiAppState extends State<YomiApp> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _scheduleNotifications(String lang) async {
+    try {
+      await Notifier.instance.schedulePrayers(widget.db, lang);
+    } on Object {
+      // Notifications are best-effort.
+    }
+  }
+
   Future<void> _save(Profile p) async {
+    final first = _profile == null;
     final saved = await _profiles.save(p);
+    if (first) {
+      Notifier.instance.requestPermissions().then((_) => _scheduleNotifications(saved.lang)).ignore();
+    }
     if (!mounted) return;
     setState(() {
       _profile = saved;

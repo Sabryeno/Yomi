@@ -17,6 +17,7 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -76,4 +77,6 @@ flutter {
 dependencies {
     // AppCompat themes are needed by the fingerprint / face unlock prompt.
     implementation("androidx.appcompat:appcompat:1.7.0")
+    // Needed by scheduled notifications on older Android versions.
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
