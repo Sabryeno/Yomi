@@ -1,6 +1,9 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show OrderingTerm, Value;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../db/database.dart';
 
 /// Relations the user can pick when adding a person. Names are never
 /// built into the app: every user enters their own people on first launch.
@@ -22,11 +25,15 @@ enum Relation {
 
   /// Household members live with the user; the rest are "Parents & siblings".
   bool get isHousehold => this == spouse || this == son || this == daughter;
+
+  static Relation parse(String? s) =>
+      Relation.values.firstWhere((r) => r.name == s, orElse: () => Relation.other);
 }
 
 class Person {
-  const Person({required this.name, required this.relation, this.city});
+  const Person({this.id, required this.name, required this.relation, this.city});
 
+  final int? id;
   final String name;
   final Relation relation;
 
@@ -37,10 +44,7 @@ class Person {
 
   static Person fromJson(Map<String, Object?> j) => Person(
         name: j['name'] as String,
-        relation: Relation.values.firstWhere(
-          (r) => r.name == j['relation'],
-          orElse: () => Relation.other,
-        ),
+        relation: Relation.parse(j['relation'] as String?),
         city: j['city'] as String?,
       );
 }
@@ -54,9 +58,6 @@ class Profile {
   final String lang;
   final List<Person> people;
 
-  Profile copyWith({String? name, String? lang, List<Person>? people}) =>
-      Profile(name: name ?? this.name, lang: lang ?? this.lang, people: people ?? this.people);
-
   Map<String, Object?> toJson() =>
       {'name': name, 'lang': lang, 'people': people.map((p) => p.toJson()).toList()};
 
@@ -69,23 +70,64 @@ class Profile {
       );
 }
 
-/// Phase 0 storage. Moves into the encrypted database in Phase 1.
-class ProfileStore {
-  static const _key = 'yomi.profile.v1';
+/// Profile lives in the encrypted database.
+class ProfileRepo {
+  ProfileRepo(this.db);
+  final AppDb db;
 
-  static Future<Profile?> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_key);
-    if (raw == null) return null;
-    try {
-      return Profile.fromJson((jsonDecode(raw) as Map).cast<String, Object?>());
-    } on Object {
-      return null;
-    }
+  static const _legacyPrefsKey = 'yomi.profile.v1';
+
+  Future<Profile?> load() async {
+    await _migrateFromPrefs();
+    final name = await db.getSetting('owner.name');
+    if (name == null) return null;
+    final lang = await db.getSetting('owner.lang') ?? 'en';
+    final rows = await (db.select(db.people)..orderBy([(p) => OrderingTerm(expression: p.sort)])).get();
+    return Profile(
+      name: name,
+      lang: lang,
+      people: [
+        for (final r in rows) Person(id: r.id, name: r.name, relation: Relation.parse(r.relation), city: r.city),
+      ],
+    );
   }
 
-  static Future<void> save(Profile p) async {
+  Future<Profile> save(Profile p) async {
+    await db.transaction(() async {
+      await db.setSetting('owner.name', p.name);
+      await db.setSetting('owner.lang', p.lang);
+      final keep = p.people.where((x) => x.id != null).map((x) => x.id!).toSet();
+      await (db.delete(db.people)..where((t) => t.id.isNotIn(keep))).go();
+      for (final (i, person) in p.people.indexed) {
+        final row = PeopleCompanion(
+          name: Value(person.name),
+          relation: Value(person.relation.name),
+          city: Value(person.city),
+          sort: Value(i),
+        );
+        if (person.id == null) {
+          await db.into(db.people).insert(row);
+        } else {
+          await (db.update(db.people)..where((t) => t.id.equals(person.id!))).write(row);
+        }
+      }
+    });
+    return (await load())!;
+  }
+
+  /// Phase 0 kept the profile in plain preferences. Move it into the
+  /// encrypted database once, then delete the old copy.
+  Future<void> _migrateFromPrefs() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, jsonEncode(p.toJson()));
+    final raw = prefs.getString(_legacyPrefsKey);
+    if (raw == null) return;
+    if (await db.getSetting('owner.name') == null) {
+      try {
+        await save(Profile.fromJson((jsonDecode(raw) as Map).cast<String, Object?>()));
+      } on FormatException {
+        // Ignore a broken legacy value.
+      }
+    }
+    await prefs.remove(_legacyPrefsKey);
   }
 }

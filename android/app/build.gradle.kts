@@ -72,3 +72,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // AppCompat themes are needed by the fingerprint / face unlock prompt.
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}

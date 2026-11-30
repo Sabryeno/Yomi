@@ -7,6 +7,16 @@ class S {
   bool get ar => lang == 'ar';
   String _(String en, String arText) => ar ? arText : en;
 
+  /// Inline bilingual text for screens: s.t('Save', 'حفظ').
+  String t(String en, String arText) => ar ? arText : en;
+
+  String get tabToday => _('Today', 'اليوم');
+  String get tabPlan => _('Plan', 'الخطة');
+  String get tabDeen => _('Deen', 'الدين');
+  String get tabFamily => _('Family', 'العائلة');
+  String get tabMoney => _('Money', 'المال');
+  String get voice => _('Voice note', 'ملاحظة صوتية');
+
   String get welcome => _('Welcome to Yomi', 'أهلاً بيك في يومي');
   String get welcomeSub => _(
         'Set up your profile. Everything stays on this phone.',
