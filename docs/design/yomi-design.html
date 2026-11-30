@@ -1,0 +1,295 @@
+<title>Yomi Design v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a design review the owner approves before building
+   IDEA a printed style sheet for one personal app: tokens first, then the five real screens
+   PICTURE five phone mockups of Yomi in palette C (olive + gold), switchable language and theme
+   COLOUR ivory ground, olive 30%, gold 10%, section touches as thin lines only
+   TYPE IBM Plex Sans + IBM Plex Sans Arabic
+   LAYOUT title + switches; screens row first (the thing to judge); design system below in panels */
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F1,#12150F);--ink:light-dark(#1D2416,#ECEFE6);--mute:light-dark(#5E6656,#A7AE9E);--line:light-dark(#E2E2D6,#2B3224);--card:light-dark(#FFFFFF,#1C2117);--olive:light-dark(#4B5D3A,#A9BE8A);--gold:#D4A017}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 4px}
+.lead{color:var(--mute);margin:0;max-width:64ch}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--olive);color:var(--bg)}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:24px}
+.cap{font-size:14px;font-weight:600;margin:10px 0 0;text-align:center}
+.cap span{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:18px}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pan h3{margin:0 0 12px;font-size:17px}
+.tok{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tok:last-child{border:0}
+.tok i{width:44px;height:30px;border-radius:8px;border:1px solid var(--line)}
+.tok code{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.ratio{display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:600;margin-bottom:12px}
+.ratio div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.ts{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ts:last-child{border:0}
+.ts small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.sp{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.sp div{background:var(--olive);opacity:.85;border-radius:3px}
+.sp figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+.comp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.b{font:inherit;font-size:14px;font-weight:600;border-radius:12px;padding:10px 16px;border:0;min-height:44px}
+.b1{background:var(--gold);color:#1D2416}
+.b2{background:var(--olive);color:var(--bg)}
+.b3{background:none;color:var(--olive);border:1.5px solid var(--olive)}
+.chip{font-size:13px;border-radius:999px;padding:5px 11px;background:color-mix(in srgb,var(--olive) 14%,transparent);color:var(--olive);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+/* phone */
+.ph{border-radius:30px;background:var(--p-bg);color:var(--p-ink);border:7px solid #1a1c17;overflow:hidden;font-size:12px;line-height:1.38;position:relative;aspect-ratio:9/19.2;display:flex;flex-direction:column;max-width:340px;margin:0 auto}
+.ph[dir=rtl]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.sb{display:flex;justify-content:space-between;padding:7px 14px 2px;font-size:10px;font-weight:600;opacity:.75}
+.scr{flex:1;padding:6px 11px 64px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.hd h4{margin:0;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.hd small{display:block;opacity:.7;font-size:10.5px}
+.ic{width:26px;height:26px;border-radius:50%;background:var(--p-surf);display:grid;place-items:center;font-size:12px;flex:none}
+.hero{background:var(--p-pri);color:var(--p-on);border-radius:16px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;overflow:hidden}
+.hero .t{font-size:10.5px;opacity:.85}
+.hero .n{font-size:18px;font-weight:700}
+.pill{background:var(--p-acc);color:#1D2416;font-weight:700;border-radius:999px;padding:5px 10px;font-size:11.5px;white-space:nowrap}
+.cd{background:var(--p-surf);border-radius:13px;padding:9px 10px;border-top:3px solid var(--sec,transparent)}
+.cd h5{margin:0 0 5px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;color:var(--p-pri)}
+.cd h5 em{font-style:normal;opacity:.7;font-weight:500;color:var(--p-ink)}
+.r{display:flex;gap:7px;align-items:center;padding:2.5px 0}
+.r .tm{width:60px;opacity:.65;font-variant-numeric:tabular-nums;font-size:10.5px;flex:none}
+.r .end{margin-inline-start:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.ck{width:13px;height:13px;border-radius:4px;border:1.6px solid var(--p-pri);flex:none}
+.ck.on{background:var(--p-pri)}
+.bar{height:7px;border-radius:9px;background:var(--p-track);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--p-pri)}
+.bar i.hot{background:var(--p-acc)}
+.big{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.mute{opacity:.65}
+.tag{font-size:9.5px;border-radius:6px;padding:1px 6px;font-weight:600;white-space:nowrap}
+.btns{display:flex;gap:6px;margin-top:6px}
+.btns span{flex:1;text-align:center;border-radius:9px;padding:5px 0;font-size:10.5px;font-weight:600;background:var(--p-track)}
+.btns span.ok{background:var(--p-pri);color:var(--p-on)}
+.cta{background:var(--p-acc);color:#1D2416;text-align:center;font-weight:700;border-radius:13px;padding:9px;font-size:12.5px}
+.bub{background:var(--p-track);border-radius:13px;padding:8px 10px;font-size:11.5px}
+.wave{display:flex;gap:2px;align-items:center;height:16px;margin-bottom:4px}
+.wave i{width:2.5px;border-radius:2px;background:var(--p-pri);opacity:.7}
+.pg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:4px}
+.pg i{height:7px;border-radius:3px;background:var(--p-track)}
+.scr>*{flex:none}
+.pg i.a{background:var(--p-pri)}.pg i.h{background:color-mix(in srgb,var(--p-pri) 45%,var(--p-track))}
+.av{width:52px;height:52px;border-radius:50%;background:#C46B5A;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
+.tabs{display:flex;gap:4px;font-size:10.5px}
+.tabs span{padding:4px 9px;border-radius:999px;background:var(--p-surf)}
+.tabs span.on{background:var(--p-pri);color:var(--p-on);font-weight:600}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 4px 11px;background:var(--p-surf);border-top:1px solid var(--p-track);font-size:9.5px}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.55}
+.nav span.on{opacity:1;color:var(--p-pri);font-weight:700}
+.nav span i{width:16px;height:3px;border-radius:2px;background:currentColor}
+.mic{position:absolute;inset-inline-end:13px;bottom:58px;width:46px;height:46px;border-radius:50%;background:var(--p-acc);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.mic svg{width:19px;height:19px;fill:#1D2416}
+.geo{position:absolute;inset:0;opacity:.16}
+.stks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px}
+.stks svg{width:30px;height:30px;flex:none}
+.badge{font-size:10.5px;font-weight:700;border-radius:999px;padding:5px 9px;background:#FCE7A8;color:#5A4300;white-space:nowrap}
+.mem{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--p-track)}
+.mem:last-child{border:0}
+.mem .end{margin-inline-start:auto}
+.mav{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:11px;flex:none}
+.cm{background:var(--p-track);border-radius:10px;padding:6px 8px;font-size:11px;margin-top:5px}
+.inp{border:1.5px solid var(--p-track);border-radius:10px;padding:6px 8px;font-size:11px;opacity:.7;margin-top:6px}
+.prs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:4px}
+.prs span{text-align:center;border-radius:9px;padding:5px 0;font-size:10px;font-weight:600;background:var(--p-track)}
+.prs span.on{background:var(--p-pri);color:var(--p-on)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.acts span{text-align:center;border-radius:11px;padding:7px 2px;font-size:10px;font-weight:600;background:var(--p-surf);border-top:3px solid var(--sec)}
+.web{font-size:9px;text-align:center;opacity:.6;padding:2px 0 0}
+@media(max-width:600px){.ph{max-width:320px}}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Yomi design v1</h1>
+      <p class="lead">Palette C (olive + gold) with the 60 / 30 / 10 rule. Seven key screens first (including Family Circle and the Yomi Family web app), then the design system they're built from. Switch language and phone theme to check every combination.</p>
+    </div>
+    <div class="sws">
+      <div class="seg" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">English</button><button id="l-ar" aria-pressed="false">العربية</button></div>
+      <div class="seg" role="group" aria-label="Phone theme"><button id="t-l" aria-pressed="true">Light</button><button id="t-d" aria-pressed="false">Dark</button></div>
+    </div>
+  </div>
+  <div class="screens" id="screens"></div>
+</div>
+
+<div class="band">
+  <h2>Design system</h2>
+  <p class="lead">Every screen uses only these tokens. Section colours appear only as a thin top line and icon, so the 60 / 30 / 10 balance holds everywhere.</p>
+  <div class="grid">
+    <div class="pan">
+      <h3>Colour: 60 / 30 / 10</h3>
+      <div class="ratio"><div style="flex:60;background:#F7F6F1;color:#1D2416;border:1px solid #E2E2D6">60% ivory</div><div style="flex:30;background:#4B5D3A;color:#F7F6F1">30% olive</div><div style="flex:10;background:#D4A017;color:#1D2416;padding:0 6px">10</div></div>
+      <div id="core"></div>
+    </div>
+    <div class="pan">
+      <h3>Section touches and status</h3>
+      <div id="sect"></div>
+    </div>
+    <div class="pan">
+      <h3>Type scale (IBM Plex Sans + Arabic)</h3>
+      <div class="ts"><span style="font-size:28px;font-weight:700;line-height:1.15">Display</span><small>28 / 700</small></div>
+      <div class="ts"><span style="font-size:20px;font-weight:700">Title</span><small>20 / 700</small></div>
+      <div class="ts"><span style="font-size:16px;font-weight:600">Heading · عنوان</span><small>16 / 600</small></div>
+      <div class="ts"><span>Body text · نص أساسي</span><small>16 / 400</small></div>
+      <div class="ts"><span style="font-size:13px">Caption · ملاحظة</span><small>13 / 400</small></div>
+      <div class="ts"><span style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums">1:12:40</span><small>Numbers 34 / 700</small></div>
+    </div>
+    <div class="pan">
+      <h3>Spacing and corners</h3>
+      <div class="sp">
+        <figure><div style="width:4px;height:4px"></div>4</figure><figure><div style="width:8px;height:8px"></div>8</figure><figure><div style="width:12px;height:12px"></div>12</figure><figure><div style="width:16px;height:16px"></div>16</figure><figure><div style="width:24px;height:24px"></div>24</figure><figure><div style="width:32px;height:32px"></div>32</figure>
+      </div>
+      <p class="note" style="margin-top:12px">Screen padding 16 · card padding 12 to 16 · gap between cards 12. Corners: chips 999, buttons 12, cards 16, sheets 24. Every tap target at least 48 × 48.</p>
+    </div>
+    <div class="pan">
+      <h3>Components</h3>
+      <div class="comp"><button class="b b1">Save all</button><button class="b b2">Confirm</button><button class="b b3">Edit</button></div>
+      <div class="comp"><span class="chip">On time</span><span class="chip">Food</span><span class="chip">ADCB ••4821</span></div>
+      <p class="note" style="margin:0">Gold is reserved for one main action per screen (the mic, Save all, the prayer countdown). Olive carries every other action.</p>
+    </div>
+  </div>
+  <p class="note">All names, amounts and times in the mockups are sample data. Prayer times are approximate for Dubai in late November. The Hijri date is approximate.</p>
+</div>
+
+<script>
+{
+const C={
+ light:{bg:"#F7F6F1",surf:"#FFFFFF",ink:"#1D2416",pri:"#4B5D3A",on:"#F7F6F1",acc:"#D4A017",track:"#ECECE2"},
+ dark:{bg:"#12150F",surf:"#1C2117",ink:"#ECEFE6",pri:"#A9BE8A",on:"#12150F",acc:"#E0B33A",track:"#2B3224"}};
+const S={today:"#4B5D3A",plan:"#5B6B8C",deen:"#2E7D74",fam:"#C46B5A",money:"#9C6B30",goals:"#7A4E7E"};
+const T={
+en:{dir:"ltr",nav:["Today","Plan","Deen","Family","Money"],
+ caps:[["Today","First screen in the morning"],["Voice capture","One note, three items"],["Money","Budget, inbox, spending"],["Deen","Prayers and azkar"],["Family profile","Wife: health, requests, dates"],["Family circle","Your side: summaries, stickers, requests"],["Yomi Family","Their side: web app on any phone"]],
+ hi:"Good morning",date:"Mon 30 Nov · 20 Jumada II 1448",next:"Next prayer",pn:"Dhuhr 12:11",cd:"in 1h 12m",
+ ag:"Agenda",ev:[["09:30","Team stand-up",S.plan],["13:00","Lunch with wife",S.fam],["After Asr","Call Mom",S.fam]],
+ top:"Top 3",tk:[["Renew car insurance",1],["Send weekly report",0],["Book dentist for wife",0]],
+ az:"Morning azkar",azd:"12 of 24 done",sp:"Spent today",spv:"85",spo:"of 180 AED",inbox:"2 to review",
+ fam:"Family today",famr:[["Mom · Cairo 07:12","last call 2 days ago"]],
+ vt:"Review voice note",vs:"0:09 · just now",tr:"اشتريت غدا ب٤٥ درهم وفكرني أكلم ماما بعد العصر وزينب عايزة شنطة جديدة",
+ items:[["Expense",S.money,"Lunch","45.00 AED · Food · today 12:58"],["Reminder",S.fam,"Call Mom","Today after Asr · 15:12 · WhatsApp"],["Wishlist",S.fam,"New bag","For Zainab (wife) · no price yet"]],
+ conf:"High",ok:"Approve",ed:"Edit",del:"Delete",all:"Save all 3",
+ mt:"Money",mm:"November",lim:"Left today",limv:"95 AED",mo:"Spent this month",mov:"3,240",moo:"of 6,000 AED · 54%",
+ cats:[["Food",1180,1500],["Transport",640,800],["Family",900,1200],["Shopping",520,600]],
+ ib:"Inbox to review",ibr:[["Carrefour","ADCB ••4821 · SMS","−212.40"],["ENOC","ADCB ••4821 · app","−95.00"]],
+ sw:"Swipe right to confirm, left to reject",
+ dt:"Deen",dd:"20 Jumada II 1448",pr:[["Fajr","05:27","On time"],["Dhuhr","12:11","Next"],["Asr","15:12",""],["Maghrib","17:31",""],["Isha","18:49",""]],
+ wk:"This week",wkv:"31 of 35 prayed",azm:"Morning azkar",azv:"Continue · 12 / 24",aze:"Evening azkar after Asr",
+ fn:"Zainab",fr:"Wife · birthday in 42 days",tabs:["Health","Requests","Dates","Goals"],
+ rq:"Requests",rqs:[["New bag","from voice note"],["Book a dentist",""]],toT:"→ Task",toW:"→ Wishlist",
+ hl:"Health",hls:[["Dentist","Thu 3 Dec · 16:30"],["Vitamin D","daily · 09:00"]],dates:"Important dates",ds:[["Anniversary","in 3 months"]],
+ fc:"Family circle",fcs:"Sharing my daily summary · on",today:"Today",mems:[["Z","Zainab","5/5 · morning azkar done","#C46B5A"],["M","Mom","4/5 · evening azkar done","#7A4E7E"],["B","Brother","5/5","#5B6B8C"]],
+ got:"Mom sent you",gotc:"Proud of you, may Allah accept it",send:"Send a sticker",inc:"From the family",
+ rqf:[["Zainab","Milk and bread","→ Shopping"],["Brother","Dinner Fri 8:00 pm","Accept"]],
+ ys:"Yomi Family",yw:"Mom · opened from a link",son:"Your son today",sonv:"5/5 prayers · morning azkar done",kind:"Write a kind word…",
+ myd:"My day",pn5:["Fajr","Dhuhr","Asr","Maghrib","Isha"],azk:"Azkar done today",
+ ask:"Ask for something",wl:"My wishlist",plan:"Share a plan",fnav:["Home","Requests","Wishlist","Plans"],
+ mas:"ما شاء الله",bar:"بارك الله فيك"},
+ar:{dir:"rtl",nav:["اليوم","الخطة","الدين","العائلة","المال"],
+ caps:[["اليوم","أول شاشة الصبح"],["التسجيل الصوتي","ملاحظة واحدة، ٣ عناصر"],["المال","الميزانية والمراجعة والمصروف"],["الدين","الصلوات والأذكار"],["ملف العائلة","الزوجة: الصحة والطلبات والمناسبات"],["دائرة العائلة","جهتك: الملخصات والملصقات والطلبات"],["يومي العائلة","جهتهم: تطبيق ويب على أي موبايل"]],
+ hi:"صباح الخير",date:"الاثنين 30 نوفمبر · 20 جمادى الآخرة 1448",next:"الصلاة القادمة",pn:"الظهر 12:11",cd:"بعد 1س 12د",
+ ag:"الأجندة",ev:[["09:30","اجتماع الفريق",S.plan],["13:00","غدا مع زوجتي",S.fam],["بعد العصر","مكالمة ماما",S.fam]],
+ top:"أهم 3",tk:[["تجديد تأمين العربية",1],["إرسال التقرير الأسبوعي",0],["حجز دكتور أسنان لزوجتي",0]],
+ az:"أذكار الصباح",azd:"12 من 24",sp:"مصروف اليوم",spv:"85",spo:"من 180 درهم",inbox:"2 للمراجعة",
+ fam:"العائلة اليوم",famr:[["ماما · القاهرة 07:12","آخر مكالمة من يومين"]],
+ vt:"مراجعة الملاحظة الصوتية",vs:"0:09 · الآن",tr:"اشتريت غدا ب٤٥ درهم وفكرني أكلم ماما بعد العصر وزينب عايزة شنطة جديدة",
+ items:[["مصروف",S.money,"غدا","45.00 درهم · أكل · اليوم 12:58"],["تذكير",S.fam,"مكالمة ماما","اليوم بعد العصر · 15:12 · واتساب"],["قائمة الأمنيات",S.fam,"شنطة جديدة","لزينب (زوجتي) · بدون سعر"]],
+ conf:"ثقة عالية",ok:"موافقة",ed:"تعديل",del:"حذف",all:"حفظ الكل (3)",
+ mt:"المال",mm:"نوفمبر",lim:"المتبقي اليوم",limv:"95 درهم",mo:"مصروف الشهر",mov:"3,240",moo:"من 6,000 درهم · 54%",
+ cats:[["أكل",1180,1500],["مواصلات",640,800],["العائلة",900,1200],["تسوق",520,600]],
+ ib:"للمراجعة",ibr:[["كارفور","ADCB ••4821 · رسالة","−212.40"],["إينوك","ADCB ••4821 · تطبيق","−95.00"]],
+ sw:"اسحب يمين للتأكيد وشمال للرفض",
+ dt:"الدين",dd:"20 جمادى الآخرة 1448",pr:[["الفجر","05:27","في وقتها"],["الظهر","12:11","القادمة"],["العصر","15:12",""],["المغرب","17:31",""],["العشاء","18:49",""]],
+ wk:"هذا الأسبوع",wkv:"31 من 35 صلاة",azm:"أذكار الصباح",azv:"أكمل · 12 / 24",aze:"أذكار المساء بعد العصر",
+ fn:"زينب",fr:"الزوجة · عيد ميلادها بعد 42 يوم",tabs:["الصحة","الطلبات","المناسبات","الأهداف"],
+ rq:"الطلبات",rqs:[["شنطة جديدة","من ملاحظة صوتية"],["حجز دكتور أسنان",""]],toT:"← مهمة",toW:"← أمنية",
+ hl:"الصحة",hls:[["دكتور الأسنان","الخميس 3 ديسمبر · 16:30"],["فيتامين د","يوميًا · 09:00"]],dates:"مناسبات مهمة",ds:[["ذكرى الزواج","بعد 3 شهور"]],
+ fc:"دائرة العائلة",fcs:"مشاركة ملخص يومي · مفعّلة",today:"اليوم",mems:[["ز","زينب","5/5 · أذكار الصباح تمت","#C46B5A"],["م","ماما","4/5 · أذكار المساء تمت","#7A4E7E"],["أ","أخويا","5/5","#5B6B8C"]],
+ got:"ماما بعتتلك",gotc:"فخورة بيك، ربنا يتقبل",send:"ابعت ملصق",inc:"من العائلة",
+ rqf:[["زينب","لبن وعيش","← مشتريات"],["أخويا","عشا الجمعة 8 م","قبول"]],
+ ys:"يومي العائلة",yw:"ماما · فتحت من رابط",son:"ابنك النهارده",sonv:"5/5 صلوات · أذكار الصباح تمت",kind:"اكتبي كلمة حلوة…",
+ myd:"يومي",pn5:["الفجر","الظهر","العصر","المغرب","العشاء"],azk:"الأذكار تمت النهارده",
+ ask:"اطلب حاجة",wl:"أمنياتي",plan:"شارك خطة",fnav:["الرئيسية","الطلبات","الأمنيات","الخطط"],
+ mas:"ما شاء الله",bar:"بارك الله فيك"}
+};
+let lang="en",theme="light";
+try{lang=localStorage.getItem("yomi-l")||"en";theme=localStorage.getItem("yomi-t")||"light"}catch(e){}
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mic=`<div class="mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></div>`;
+const STK={
+ moon:`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#FCE7A8"/><path d="M18 7a9 9 0 1 0 5 14A7 7 0 1 1 18 7z" fill="#D4A017"/></svg>`,
+ star:`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#E3EBD5"/><path d="M15 6l2.6 5.6 6 .7-4.5 4.1 1.2 6L15 19.4 9.7 22.4l1.2-6-4.5-4.1 6-.7z" fill="#4B5D3A"/></svg>`,
+ heart:`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#F6D9D3"/><path d="M15 23s-8-4.8-8-10a4.3 4.3 0 0 1 8-2.2A4.3 4.3 0 0 1 23 13c0 5.2-8 10-8 10z" fill="#C46B5A"/></svg>`,
+ spark:`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#D6ECE9"/><path d="M15 5l2.2 7.8L25 15l-7.8 2.2L15 25l-2.2-7.8L5 15l7.8-2.2z" fill="#2E7D74"/></svg>`};
+const stks=t=>`<div class="stks">${STK.moon}${STK.star}${STK.heart}${STK.spark}<span class="badge" dir="rtl">${e(t.mas)}</span><span class="badge" dir="rtl">${e(t.bar)}</span></div>`;
+const shell=(t,tab,body,showMic=true,nav=t.nav)=>`<div class="ph" dir="${t.dir}" style="${Object.entries(C[theme]).map(([k,v])=>`--p-${k}:${v}`).join(";")}"><div class="sb"><span>9:02</span><span>●●● 5G 87%</span></div><div class="scr">${body}</div>${showMic?mic:""}<div class="nav">${nav.map((n,i)=>`<span class="${i===tab?"on":""}"><i></i>${e(n)}</span>`).join("")}</div></div>`;
+const cd=(sec,h,em,inner)=>`<div class="cd" style="--sec:${sec}"><h5><span>${e(h)}</span>${em?`<em>${e(em)}</em>`:""}</h5>${inner}</div>`;
+const geo=()=>{let p="";for(let y=0;y<4;y++)for(let x=0;x<12;x++){const cx=x*26+(y%2?13:0),cy=y*24;p+=`<path d="M${cx} ${cy-9}L${cx+3} ${cy-3}L${cx+9} ${cy}L${cx+3} ${cy+3}L${cx} ${cy+9}L${cx-3} ${cy+3}L${cx-9} ${cy}L${cx-3} ${cy-3}Z" fill="none" stroke="currentColor" stroke-width=".8"/>`}return `<svg class="geo" viewBox="0 0 300 80" preserveAspectRatio="xMidYMid slice">${p}</svg>`};
+const screens=t=>[
+ shell(t,0,`<div class="hd"><div><h4>${e(t.hi)}</h4><small>${e(t.date)}</small></div><div class="ic">⚙</div></div>
+  <div class="hero"><div><div class="t">${e(t.next)}</div><div class="n">${e(t.pn)}</div></div><div class="pill">${e(t.cd)}</div></div>
+  ${cd(S.plan,t.ag,"",t.ev.map(v=>`<div class="r"><span class="tm">${e(v[0])}</span><span class="dot" style="background:${v[2]}"></span><span>${e(v[1])}</span></div>`).join(""))}
+  ${cd(S.goals,t.top,"",t.tk.map(k=>`<div class="r"><span class="ck${k[1]?" on":""}"></span><span>${e(k[0])}</span></div>`).join(""))}
+  ${cd(S.deen,t.az,t.azd,`<div class="bar"><i style="width:50%"></i></div>`)}
+  ${cd(S.money,t.sp,t.inbox,`<div class="r"><span class="big">${t.spv}</span><span class="mute">${e(t.spo)}</span></div><div class="bar"><i style="width:47%"></i></div>`)}
+  ${cd(S.fam,t.fam,"",t.famr.map(f=>`<div class="r"><span>${e(f[0])}</span><span class="end mute">${e(f[1])}</span></div>`).join(""))}`),
+ shell(t,0,`<div class="hd"><div><h4>${e(t.vt)}</h4><small>${e(t.vs)}</small></div><div class="ic">✕</div></div>
+  <div class="bub"><div class="wave">${Array.from({length:34},(_,i)=>`<i style="height:${4+Math.round(Math.abs(Math.sin(i*1.7))*12)}px"></i>`).join("")}</div><span dir="rtl">${e(t.tr)}</span></div>
+  ${t.items.map(it=>`<div class="cd" style="--sec:${it[1]}"><h5><span style="color:${it[1]}">${e(it[0])}</span><em>${e(t.conf)}</em></h5><div style="font-weight:700;font-size:13px">${e(it[2])}</div><div class="mute" style="font-size:11px">${e(it[3])}</div><div class="btns"><span class="ok">${e(t.ok)}</span><span>${e(t.ed)}</span><span>${e(t.del)}</span></div></div>`).join("")}
+  <div class="cta">${e(t.all)}</div>`,false),
+ shell(t,4,`<div class="hd"><div><h4>${e(t.mt)}</h4><small>${e(t.mm)}</small></div><div class="ic">＋</div></div>
+  <div class="hero"><div><div class="t">${e(t.lim)}</div><div class="n">${e(t.limv)}</div></div><div style="text-align:end"><div class="t">${e(t.mo)}</div><div style="font-weight:700">${t.mov}</div><div class="t">${e(t.moo)}</div></div></div>
+  ${cd(S.money,t.ib,"2",t.ibr.map(r=>`<div class="r"><span class="ck"></span><span><b>${e(r[0])}</b><br><span class="mute" style="font-size:10.5px">${e(r[1])}</span></span><span class="end"><b>${r[2]}</b></span></div>`).join("")+`<div class="mute" style="font-size:10px;margin-top:3px">${e(t.sw)}</div>`)}
+  ${cd(S.money,t.mm,"",t.cats.map(c=>{const p=Math.round(c[1]/c[2]*100);return `<div style="margin:3px 0"><div class="r" style="padding:0"><span>${e(c[0])}</span><span class="end mute">${c[1].toLocaleString("en")} / ${c[2].toLocaleString("en")}</span></div><div class="bar"><i class="${p>=80?"hot":""}" style="width:${p}%"></i></div></div>`}).join(""))}`),
+ shell(t,2,`<div class="hero" style="display:block;padding:10px 12px">${geo()}<div style="position:relative"><div class="t">${e(t.dd)}</div><div class="n" style="font-size:21px">${e(t.pn)}</div><div style="margin-top:6px"><span class="pill">${e(t.cd)}</span></div></div></div>
+  ${cd(S.deen,t.dt,"",t.pr.map((p,i)=>`<div class="r" style="padding:2px 0;${i<4?"border-bottom:1px solid var(--p-track)":""}"><span class="ck${i===0?" on":""}"></span><span style="font-weight:${i===1?700:400}">${e(p[0])}</span><span class="end">${p[1]}</span>${p[2]?`<span class="tag" style="background:${i===1?"var(--p-acc)":"color-mix(in srgb,var(--p-pri) 18%,transparent)"};color:${i===1?"#1D2416":"var(--p-pri)"}">${e(p[2])}</span>`:""}</div>`).join(""))}
+  ${cd(S.deen,t.wk,t.wkv,`<div class="pg">${Array.from({length:35},(_,i)=>`<i class="${[3,11,19,26].includes(i)?"h":i<35?"a":""}"></i>`).join("")}</div>`)}
+  ${cd(S.deen,t.azm,"",`<div class="r"><span>${e(t.azv)}</span><span class="end pill" style="padding:3px 8px">▶</span></div><div class="bar"><i style="width:50%"></i></div>`)}`),
+ shell(t,3,`<div class="hd" style="align-items:center;justify-content:flex-start;gap:10px"><div class="av">${e(t.fn[0])}</div><div><h4>${e(t.fn)}</h4><small>${e(t.fr)}</small></div></div>
+  <div class="tabs">${t.tabs.map((x,i)=>`<span class="${i===1?"on":""}">${e(x)}</span>`).join("")}</div>
+  ${cd(S.fam,t.rq,"",t.rqs.map(r=>`<div style="padding:4px 0;border-bottom:1px solid var(--p-track)"><div class="r" style="padding:0"><b>${e(r[0])}</b><span class="end mute" style="font-size:10px">${e(r[1])}</span></div><div class="btns" style="margin-top:4px"><span>${e(t.toT)}</span><span class="ok">${e(t.toW)}</span></div></div>`).join(""))}
+  ${cd(S.fam,t.hl,"",t.hls.map(h=>`<div class="r"><span class="dot" style="background:${S.fam}"></span><span>${e(h[0])}</span><span class="end mute">${e(h[1])}</span></div>`).join(""))}
+  ${cd(S.fam,t.dates,"",t.ds.map(h=>`<div class="r"><span>${e(h[0])}</span><span class="end mute">${e(h[1])}</span></div>`).join(""))}`),
+ shell(t,3,`<div class="hd"><div><h4>${e(t.fc)}</h4><small>${e(t.fcs)}</small></div><div class="ic">⚙</div></div>
+  ${cd(S.fam,t.today,"",t.mems.map(m=>`<div class="mem"><span class="mav" style="background:${m[3]}">${e(m[0])}</span><span><b>${e(m[1])}</b><br><span class="mute" style="font-size:10.5px">${e(m[2])}</span></span><span class="end">${STK.star}</span></div>`).join("").replace(/<svg /g,'<svg style="width:22px;height:22px" '))}
+  ${cd(S.fam,t.got,"",`<div class="r">${STK.moon.replace('<svg ','<svg style="width:30px;height:30px;flex:none" ')}<span class="badge" dir="rtl">${e(t.mas)}</span></div><div class="cm">${e(t.gotc)}</div>`)}
+  ${cd(S.fam,t.inc,"",t.rqf.map(r=>`<div class="r" style="padding:3px 0"><span><b>${e(r[0])}</b> · ${e(r[1])}</span><span class="end tag" style="background:var(--p-pri);color:var(--p-on);font-size:10px;padding:3px 8px">${e(r[2])}</span></div>`).join(""))}
+  ${cd(S.fam,t.send,"",stks(t))}`),
+ shell(t,0,`<div class="hd"><div><h4>${e(t.ys)}</h4><small>${e(t.yw)}</small></div><div class="ic" style="background:#7A4E7E;color:#fff;font-weight:700">${e(t.mems[1][0])}</div></div>
+  <div class="hero" style="display:block"><div class="t">${e(t.son)}</div><div class="n" style="font-size:15px">${e(t.sonv)}</div></div>
+  ${cd(S.fam,t.send,"",stks(t)+`<div class="inp">${e(t.kind)}</div>`)}
+  ${cd(S.deen,t.myd,"4/5",`<div class="prs">${t.pn5.map((p,i)=>`<span class="${i!==3?"on":""}">${e(p)}</span>`).join("")}</div><div class="r" style="margin-top:5px"><span class="ck on"></span><span>${e(t.azk)}</span></div>`)}
+  <div class="acts"><span style="--sec:${S.money}">${e(t.ask)}</span><span style="--sec:${S.fam}">${e(t.wl)}</span><span style="--sec:${S.plan}">${e(t.plan)}</span></div>`,false,t.fnav)
+];
+const render=()=>{
+ const t=T[lang],ph=screens(t);
+ document.getElementById("screens").innerHTML=ph.map((p,i)=>`<div>${p}<p class="cap">${e(t.caps[i][0])}<span>${e(t.caps[i][1])}</span></p></div>`).join("");
+ document.getElementById("l-en").setAttribute("aria-pressed",lang==="en");document.getElementById("l-ar").setAttribute("aria-pressed",lang==="ar");
+ document.getElementById("t-l").setAttribute("aria-pressed",theme==="light");document.getElementById("t-d").setAttribute("aria-pressed",theme==="dark");
+};
+const core=[["Base (60%)","Ivory / Deep olive-black","#F7F6F1","#12150F"],["Surface","Cards","#FFFFFF","#1C2117"],["Main (30%)","Olive","#4B5D3A","#A9BE8A"],["Accent (10%)","Gold","#D4A017","#E0B33A"],["Ink","Text","#1D2416","#ECEFE6"]];
+document.getElementById("core").innerHTML=core.map(c=>`<div class="tok"><i style="background:linear-gradient(90deg,${c[2]} 50%,${c[3]} 50%)"></i><span><b>${c[0]}</b><br><span style="color:var(--mute);font-size:13px">${c[1]}</span></span><code>${c[2]} · ${c[3]}</code></div>`).join("");
+const sect=[["Plan / Work","Slate",S.plan],["Deen","Teal",S.deen],["Family","Terracotta",S.fam],["Money","Copper",S.money],["Goals","Plum",S.goals],["Success","Prayed, confirmed","#3E8E5A"],["Alert","Over budget, missed","#C2453A"]];
+document.getElementById("sect").innerHTML=sect.map(c=>`<div class="tok"><i style="background:${c[2]}"></i><span><b>${c[0]}</b><br><span style="color:var(--mute);font-size:13px">${c[1]}</span></span><code>${c[2]}</code></div>`).join("");
+const sv=()=>{try{localStorage.setItem("yomi-l",lang);localStorage.setItem("yomi-t",theme)}catch(x){}render()};
+document.getElementById("l-en").onclick=()=>{lang="en";sv()};document.getElementById("l-ar").onclick=()=>{lang="ar";sv()};
+document.getElementById("t-l").onclick=()=>{theme="light";sv()};document.getElementById("t-d").onclick=()=>{theme="dark";sv()};
+render();
+}
+</script>

@@ -1,0 +1,162 @@
+<title>Yomi Colour Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm decision page
+   IDEA a paint-chip comparison: the same Yomi Today screen printed in two palettes
+   PICTURE four real phone mockups (B and C, light and dark) of the Today screen
+   COLOUR neutral page so the palettes speak; each phone carries its own 60/30/10
+   TYPE IBM Plex Sans + IBM Plex Sans Arabic (the app's own fonts)
+   LAYOUT title + language switch, then two palette columns each with light/dark phones; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#5d6068,#a4a7ae);--line:light-dark(#e4e5e8,#2a2c31);--card:light-dark(#f6f6f7,#17181b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--mute);margin:0;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.col{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card)}
+.col h2{font-size:22px;margin:0;letter-spacing:-.01em}
+.col .sub{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.rule{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:600}
+.rule div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.sw{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 16px}
+.sw span{display:inline-flex;gap:6px;align-items:center}
+.sw i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.pros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px;margin-top:16px}
+.pros b{display:block;font-size:13px;margin-bottom:2px}
+.pros ul{margin:0;padding-inline-start:18px}
+.verdict{margin-top:28px;border-radius:20px;padding:22px;background:#4B5D3A;color:#F7F6F1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.verdict .big{font-size:44px;font-weight:700;line-height:1;background:#D4A017;color:#1D2416;border-radius:14px;padding:14px 20px}
+.verdict h3{margin:0 0 4px;font-size:20px}
+.verdict p{margin:0;font-size:15px;opacity:.92}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* phone */
+.ph{--r:26px;border-radius:var(--r);background:var(--p-bg);color:var(--p-ink);border:6px solid #1b1c1f;overflow:hidden;font-size:11px;line-height:1.35;position:relative;aspect-ratio:9/18.5;display:flex;flex-direction:column}
+.ph *{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",sans-serif}
+.ph[dir=rtl] *{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.sb{display:flex;justify-content:space-between;padding:6px 12px 2px;font-size:9px;font-weight:600;opacity:.8}
+.scr{flex:1;padding:6px 10px 0;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.hi{display:flex;justify-content:space-between;align-items:flex-start}
+.hi h4{margin:0;font-size:15px;letter-spacing:-.01em}
+.hi small{display:block;opacity:.7;font-size:9.5px}
+.gear{width:22px;height:22px;border-radius:50%;background:var(--p-surf);display:grid;place-items:center;font-size:11px}
+.pr{background:var(--p-pri);color:var(--p-on);border-radius:14px;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.pr .t{font-size:9.5px;opacity:.85}
+.pr .n{font-size:16px;font-weight:700}
+.cd{background:var(--p-acc);color:var(--p-onacc);font-weight:700;border-radius:999px;padding:5px 9px;font-size:11px;white-space:nowrap}
+.card{background:var(--p-surf);border-radius:12px;padding:8px 9px}
+.card h5{margin:0 0 5px;font-size:10px;color:var(--p-pri);font-weight:700}
+.row{display:flex;gap:6px;align-items:center;padding:2px 0}
+.row .tm{width:32px;opacity:.7;font-variant-numeric:tabular-nums;font-size:9.5px}
+.dot{width:6px;height:6px;border-radius:50%;flex:none}
+.chk{width:11px;height:11px;border-radius:3px;border:1.5px solid var(--p-pri);flex:none}
+.chk.on{background:var(--p-pri)}
+.bar{height:6px;border-radius:9px;background:var(--p-track);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--p-pri)}
+.money{display:flex;justify-content:space-between;font-size:10px}
+.money b{font-size:13px}
+.nav{display:flex;justify-content:space-around;padding:8px 4px 10px;background:var(--p-surf);border-top:1px solid var(--p-track);font-size:8.5px;position:relative}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6}
+.nav span.on{opacity:1;color:var(--p-pri);font-weight:700}
+.nav span i{width:14px;height:3px;border-radius:2px;background:currentColor}
+.mic{position:absolute;inset-inline-end:12px;bottom:52px;width:40px;height:40px;border-radius:50%;background:var(--p-acc);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.mic svg{width:16px;height:16px;fill:var(--p-onacc)}
+@media(max-width:1180px){.cols{grid-template-columns:minmax(0,1fr)}.col{max-width:640px;margin-inline:auto;width:100%}}
+@media(max-width:420px){.pros{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr)}.ph{font-size:10px}}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Yomi colour options A, B and C</h1>
+      <p class="lead">The same Today screen in all three palettes, light and dark, following the 60 / 30 / 10 rule. Switch the language to see Arabic and RTL.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lang-en" aria-pressed="true">English</button>
+      <button id="lang-ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+
+  <div class="cols" id="cols"></div>
+
+  <div class="verdict">
+    <div class="big">C</div>
+    <div>
+      <h3>My pick: C, olive and gold</h3>
+      <p>Your brief asked for calm and personal, not corporate. Olive and gold feel warm in the morning, sit naturally beside the Islamic geometric touch in Deen, and gold stands out without shouting. A is a safe middle ground, fresh but very common. B is cleaner and more energetic, but navy with coral reads like a banking or fintech app.</p>
+    </div>
+  </div>
+  <p class="note">All content is sample data. The Hijri date shown is approximate.</p>
+</div>
+
+<script>
+{
+const P={
+  A:{name:"A · Teal + Saffron",sub:"Fresh, balanced, in between",
+    light:{bg:"#FAF7F2",surf:"#FFFFFF",ink:"#15201F",pri:"#1F5E5B",on:"#FAF7F2",acc:"#F2A43A",onacc:"#1E1407",track:"#E7E4DC"},
+    dark:{bg:"#12151A",surf:"#1A2024",ink:"#E9EEED",pri:"#4FA39B",on:"#0E1414",acc:"#F5B456",onacc:"#1E1407",track:"#283135"},
+    pros:["Calm and fresh at the same time","Teal works well in both themes"],cons:["Very common in modern apps","Less personal than C"]},
+  B:{name:"B · Navy + Coral",sub:"Modern, crisp, energetic",
+    light:{bg:"#F6F7F9",surf:"#FFFFFF",ink:"#14202E",pri:"#1E3A5F",on:"#FFFFFF",acc:"#FF7A59",onacc:"#1A0F0A",track:"#E3E7EE"},
+    dark:{bg:"#0E141C",surf:"#17212D",ink:"#E8EDF3",pri:"#8FB3E0",on:"#0E141C",acc:"#FF8A6B",onacc:"#1A0F0A",track:"#26323F"},
+    pros:["High contrast, very easy to read","Feels fast and modern"],cons:["Closer to a banking app look","Coral can feel loud at 6 am"]},
+  C:{name:"C · Olive + Gold",sub:"Calm, warm, traditional",
+    light:{bg:"#F7F6F1",surf:"#FFFFFF",ink:"#1D2416",pri:"#4B5D3A",on:"#F7F6F1",acc:"#D4A017",onacc:"#1D2416",track:"#E6E6DC"},
+    dark:{bg:"#12150F",surf:"#1C2117",ink:"#ECEFE6",pri:"#A9BE8A",on:"#12150F",acc:"#E0B33A",onacc:"#1D2416",track:"#2B3224"},
+    pros:["Calm and personal, good for mornings","Pairs well with the Deen pattern"],cons:["Lower energy overall","Olive needs care so it doesn't look dull"]}
+};
+const T={
+ en:{dir:"ltr",hi:"Good morning",date:"Mon 30 Nov · 20 Jumada II 1448",next:"Next prayer",pn:"Dhuhr 12:11",cd:"in 1h 12m",ag:"Today's agenda",
+   ev:[["09:30","Team stand-up","w"],["13:00","Lunch with wife","p"],["17:30","Call Mom","f"]],tp:"Top 3",
+   tk:[["Renew car insurance",1],["Send weekly report",0],["Book dentist for wife",0]],sp:"Spent today",of:"of 180 AED",
+   nav:["Today","Plan","Deen","Family","Money"],l:"Light",d:"Dark",pros:"Good",cons:"Watch out"},
+ ar:{dir:"rtl",hi:"صباح الخير",date:"الاثنين ٣٠ نوفمبر · ٢٠ جمادى الآخرة ١٤٤٨",next:"الصلاة القادمة",pn:"الظهر ١٢:١١",cd:"بعد ١س ١٢د",ag:"أجندة اليوم",
+   ev:[["٩:٣٠","اجتماع الفريق","w"],["١:٠٠","غدا مع زوجتي","p"],["٥:٣٠","مكالمة ماما","f"]],tp:"أهم ٣",
+   tk:[["تجديد تأمين العربية",1],["إرسال التقرير الأسبوعي",0],["حجز دكتور أسنان لزوجتي",0]],sp:"مصروف اليوم",of:"من ١٨٠ درهم",
+   nav:["اليوم","الخطة","الدين","العائلة","المال"],l:"فاتح",d:"داكن",pros:"مميزات",cons:"انتبه"}
+};
+const dots={w:"#6B7A99",p:"var(--p-pri)",f:"#C46B5A"};
+let lang="en";
+try{lang=localStorage.getItem("yomi-lang")||"en"}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const phone=(c,t)=>{
+ const v=Object.entries(c).map(([k,x])=>`--p-${k}:${x}`).join(";");
+ return `<div class="ph" dir="${t.dir}" style="${v}">
+  <div class="sb"><span>9:02</span><span>●●● 5G</span></div>
+  <div class="scr">
+   <div class="hi"><div><h4>${esc(t.hi)}</h4><small>${esc(t.date)}</small></div><div class="gear">⚙</div></div>
+   <div class="pr"><div><div class="t">${esc(t.next)}</div><div class="n">${esc(t.pn)}</div></div><div class="cd">${esc(t.cd)}</div></div>
+   <div class="card"><h5>${esc(t.ag)}</h5>${t.ev.map(e=>`<div class="row"><span class="tm">${esc(e[0])}</span><span class="dot" style="background:${dots[e[2]]}"></span><span>${esc(e[1])}</span></div>`).join("")}</div>
+   <div class="card"><h5>${esc(t.tp)}</h5>${t.tk.map(k=>`<div class="row"><span class="chk${k[1]?" on":""}"></span><span>${esc(k[0])}</span></div>`).join("")}</div>
+   <div class="card"><h5>${esc(t.sp)}</h5><div class="money"><b>${t.dir==="rtl"?"٨٥":"85"}</b><span>${esc(t.of)}</span></div><div class="bar"><i style="width:47%"></i></div></div>
+  </div>
+  <div class="mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></div>
+  <div class="nav">${t.nav.map((n,i)=>`<span class="${i?"":"on"}"><i></i>${esc(n)}</span>`).join("")}</div>
+ </div>`};
+const render=()=>{
+ const t=T[lang];
+ document.getElementById("cols").innerHTML=["A","B","C"].map(k=>{const p=P[k],L=p.light;return `<section class="col">
+  <h2>${esc(p.name)}</h2><p class="sub">${esc(p.sub)}</p>
+  <div class="rule"><div style="flex:60;background:${L.bg};color:${L.ink};border:1px solid var(--line)">60%</div><div style="flex:30;background:${L.pri};color:${L.on}">30%</div><div style="flex:10;background:${L.acc};color:${L.onacc};padding:0 6px">10</div></div>
+  <div class="sw"><span><i style="background:${L.bg}"></i>Base ${L.bg}</span><span><i style="background:${L.pri}"></i>Main ${L.pri}</span><span><i style="background:${L.acc}"></i>Accent ${L.acc}</span></div>
+  <div class="phones"><div>${phone(p.light,t)}<div class="cap">${esc(t.l)}</div></div><div>${phone(p.dark,t)}<div class="cap">${esc(t.d)}</div></div></div>
+  <div class="pros"><div><b>${esc(t.pros)}</b><ul>${p.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b>${esc(t.cons)}</b><ul>${p.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+ </section>`}).join("");
+ document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en");
+ document.getElementById("lang-ar").setAttribute("aria-pressed",lang==="ar");
+};
+const set=l=>{lang=l;try{localStorage.setItem("yomi-lang",l)}catch(e){}render()};
+document.getElementById("lang-en").addEventListener("click",()=>set("en"));
+document.getElementById("lang-ar").addEventListener("click",()=>set("ar"));
+render();
+}
+</script>
